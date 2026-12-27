@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk — Bookverse</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/css/app.css" rel="stylesheet">
+    <link href="assets/css/theme.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <i class="bi bi-bag-check-fill text-warning me-1"></i> Bookverse        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog Produk</a></li>
+                <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+            </ul>
+
+            <form class="d-flex me-3 my-2 my-lg-0" action="katalog.html" method="GET">
+                <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Cari buku..." value="">
+                <button class="btn btn-warning btn-sm" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+
+            <ul class="navbar-nav align-items-lg-center gap-2">
+                                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="keranjang.html">
+                            <i class="bi bi-cart3 fs-5"></i>
+                                                        <span class="d-lg-none ms-1">Keranjang</span>
+                        </a>
+                    </li>
+                
+                                    <li class="nav-item"><a class="btn btn-outline-light btn-sm" href="login.html">Masuk</a></li>
+                    <li class="nav-item"><a class="btn btn-warning btn-sm" href="daftar.html">Daftar</a></li>
+                            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow-1 py-4">
+    <div class="container">
+                
+        
+<div class="row g-4">
+    <!-- Sidebar Filter -->
+    <div class="col-lg-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white fw-bold">Filter Produk</div>
+            <div class="card-body small">
+                <form action="katalog.html" method="GET">
+                    <div class="mb-3">
+                        <label class="form-label">Kata Kunci</label>
+                        <input type="text" name="q" class="form-control form-control-sm" value="" placeholder="Nama produk / SKU">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Kategori</label>
+                        <select name="category_id" class="form-select form-select-sm">
+                            <option value="">Semua Kategori</option>
+                                                            <option value="1" >
+                                    Pendidikan                                </option>
+                                                            <option value="2" >
+                                    Novel                                </option>
+                                                            <option value="3" >
+                                    Komik                                </option>
+                                                            <option value="4" >
+                                    Dongeng                                </option>
+                                                    </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Merek</label>
+                        <select name="brand_id" class="form-select form-select-sm">
+                            <option value="">Semua Merek</option>
+                                                    </select>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Isi / Ukuran</label>
+                            <select name="size_id" class="form-select form-select-sm">
+                                <option value="">Semua</option>
+                                                                    <option value="1" >
+                                        Satuan                                    </option>
+                                                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Warna / Shade</label>
+                            <select name="color_id" class="form-select form-select-sm">
+                                <option value="">Semua</option>
+                                                                    <option value="1" >
+                                        Original                                    </option>
+                                                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Harga Min</label>
+                            <input type="number" name="min_price" class="form-control form-control-sm" value="" min="0">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Harga Maks</label>
+                            <input type="number" name="max_price" class="form-control form-control-sm" value="" min="0">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Urutkan</label>
+                        <select name="sort" class="form-select form-select-sm">
+                            <option value="newest" selected>Terbaru</option>
+                            <option value="popular" >Terlaris</option>
+                            <option value="price_asc" >Harga Terendah</option>
+                            <option value="price_desc" >Harga Tertinggi</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-dark btn-sm">Terapkan Filter</button>
+                        <a href="katalog.html" class="btn btn-outline-secondary btn-sm">Reset</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid Produk -->
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Katalog Produk <span class="text-muted fw-normal small">(65 produk)</span></h5>
+        </div>
+
+                    <div class="row g-3">
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=rahasia-lancar-berkomunikasi-1">
+                                <img src="uploads/products/Pendidikan1.jpeg" class="card-img-top" alt="Rahasia lancar berkomunikasi">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=rahasia-lancar-berkomunikasi-1" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Rahasia lancar berkomunikasi                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.9                                    <span class="text-muted">(1200 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 60.000</div>
+                                        <div class="fw-bold text-danger">Rp 45.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="1">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=rahasia-lancar-berkomunikasi-1" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="1">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=new-update-kimia-2">
+                                <img src="uploads/products/Pendidikan2.jpeg" class="card-img-top" alt="New update Kimia">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=new-update-kimia-2" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    New update Kimia                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(850 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 95.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="2">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=new-update-kimia-2" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="2">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=the-king-biologi-3">
+                                <img src="uploads/products/Pendidikan3.jpeg" class="card-img-top" alt="The king Biologi">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=the-king-biologi-3" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    The king Biologi                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.7                                    <span class="text-muted">(2300 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 50.000</div>
+                                        <div class="fw-bold text-danger">Rp 35.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="3">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=the-king-biologi-3" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="3">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=super-lengkap-pertamaku-4">
+                                <img src="uploads/products/Pendidikan4.jpeg" class="card-img-top" alt="Super lengkap pertamaku">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=super-lengkap-pertamaku-4" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Super lengkap pertamaku                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.9                                    <span class="text-muted">(1800 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 60.000</div>
+                                        <div class="fw-bold text-danger">Rp 45.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="4">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=super-lengkap-pertamaku-4" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="4">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=dakwah-hingga-diujung-usia-5">
+                                <img src="uploads/products/Pendidikan5.jpeg" class="card-img-top" alt="Dakwah Hingga diujung usia">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=dakwah-hingga-diujung-usia-5" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Dakwah Hingga diujung usia                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(950 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 35.000</div>
+                                        <div class="fw-bold text-danger">Rp 25.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="5">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=dakwah-hingga-diujung-usia-5" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="5">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=lancar-public-speaking-6">
+                                <img src="uploads/products/Pendidikan6.jpeg" class="card-img-top" alt="Lancar public Speaking">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=lancar-public-speaking-6" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Lancar public Speaking                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(2100 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 17.500</div>
+                                        <div class="fw-bold text-danger">Rp 12.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="6">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=lancar-public-speaking-6" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="6">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=otodidak-jago-kuasai-bahasa-inggris-7">
+                                <img src="uploads/products/Pendidikan7.jpeg" class="card-img-top" alt="Otodidak jago kuasai bahasa Inggris">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=otodidak-jago-kuasai-bahasa-inggris-7" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Otodidak jago kuasai bahasa Inggris                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.9                                    <span class="text-muted">(3200 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 45.000</div>
+                                        <div class="fw-bold text-danger">Rp 35.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="7">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=otodidak-jago-kuasai-bahasa-inggris-7" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="7">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=sosiologi-8">
+                                <img src="uploads/products/Pendidikan8.jpg" class="card-img-top" alt="Sosiologi">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=sosiologi-8" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Sosiologi                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 50.000</div>
+                                        <div class="fw-bold text-danger">Rp 40.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="8">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=sosiologi-8" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="8">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=bahasa-indonesia-9">
+                                <img src="uploads/products/Pendidikan9.jpg" class="card-img-top" alt="Bahasa indonesia">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=bahasa-indonesia-9" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Bahasa indonesia                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 98.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="9">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=bahasa-indonesia-9" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="9">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=bahasa-mandarin-10">
+                                <img src="uploads/products/Pendidikan10.jpg" class="card-img-top" alt="Bahasa Mandarin">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=bahasa-mandarin-10" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Bahasa Mandarin                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 55.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="10">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=bahasa-mandarin-10" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="10">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=fisika-11">
+                                <img src="uploads/products/Pendidikan11.jpg" class="card-img-top" alt="Fisika">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=fisika-11" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Fisika                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="11">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=fisika-11" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="11">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=english-grammar-12">
+                                <img src="uploads/products/Pendidikan12.jpg" class="card-img-top" alt="English Grammar">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=english-grammar-12" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    English Grammar                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 150.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="12">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=english-grammar-12" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="12">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=informatika-13">
+                                <img src="uploads/products/Pendidikan13.jpg" class="card-img-top" alt="Informatika">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=informatika-13" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Informatika                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="13">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=informatika-13" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="13">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=ilmu-pengetahuan-alam-14">
+                                <img src="uploads/products/Pendidikan14.jpg" class="card-img-top" alt="Ilmu Pengetahuan Alam">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=ilmu-pengetahuan-alam-14" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Ilmu Pengetahuan Alam                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="14">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=ilmu-pengetahuan-alam-14" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="14">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=ilmu-pengetahuan-sosial-15">
+                                <img src="uploads/products/Pendidikan15.jpg" class="card-img-top" alt="Ilmu Pengetahuan Sosial">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=ilmu-pengetahuan-sosial-15" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Ilmu Pengetahuan Sosial                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="15">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=ilmu-pengetahuan-sosial-15" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="15">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=fisika-kls-xi-16">
+                                <img src="uploads/products/Pendidikan16.jpg" class="card-img-top" alt="Fisika kls XI">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=fisika-kls-xi-16" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Fisika kls XI                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="16">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=fisika-kls-xi-16" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="16">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=ips-kelas-9-17">
+                                <img src="uploads/products/Pendidikan17.jpg" class="card-img-top" alt="IPS Kelas 9">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Pendidikan • -</div>
+                                <a href="produk.html?p=ips-kelas-9-17" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    IPS Kelas 9                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="17">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=ips-kelas-9-17" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="17">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=aku-kalah-aku-merindukanmu-18">
+                                <img src="uploads/products/novel1.jpeg" class="card-img-top" alt="Aku kalah Aku Merindukanmu">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=aku-kalah-aku-merindukanmu-18" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Aku kalah Aku Merindukanmu                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="18">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=aku-kalah-aku-merindukanmu-18" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="18">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=rumah-alie-19">
+                                <img src="uploads/products/Novel2.jpeg" class="card-img-top" alt="Rumah Alie">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=rumah-alie-19" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Rumah Alie                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="19">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=rumah-alie-19" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="19">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=berdamai-dg-luka-batin-20">
+                                <img src="uploads/products/Novel3.jpeg" class="card-img-top" alt="Berdamai dg Luka Batin">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=berdamai-dg-luka-batin-20" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Berdamai dg Luka Batin                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="20">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=berdamai-dg-luka-batin-20" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="20">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=satu-nama-yang-sulit-dihapus-21">
+                                <img src="uploads/products/novel4.jpg" class="card-img-top" alt="Satu Nama Yang Sulit Dihapus">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=satu-nama-yang-sulit-dihapus-21" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Satu Nama Yang Sulit Dihapus                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="21">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=satu-nama-yang-sulit-dihapus-21" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="21">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=bandung-after-rain-22">
+                                <img src="uploads/products/novel5.jpg" class="card-img-top" alt="Bandung After Rain">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=bandung-after-rain-22" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Bandung After Rain                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="22">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=bandung-after-rain-22" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="22">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=langit-senja-23">
+                                <img src="uploads/products/novel6.jpg" class="card-img-top" alt="Langit Senja">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=langit-senja-23" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Langit Senja                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="23">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=langit-senja-23" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="23">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=private-bodyguard-24">
+                                <img src="uploads/products/novel7.jpg" class="card-img-top" alt="Private Bodyguard">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=private-bodyguard-24" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Private Bodyguard                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="24">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=private-bodyguard-24" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="24">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=kata-sandi-25">
+                                <img src="uploads/products/novel8.jpg" class="card-img-top" alt="Kata Sandi">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=kata-sandi-25" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Kata Sandi                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="25">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=kata-sandi-25" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="25">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=berandal-bandung-26">
+                                <img src="uploads/products/novel9.jpg" class="card-img-top" alt="Berandal bandung">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=berandal-bandung-26" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Berandal bandung                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="26">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=berandal-bandung-26" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="26">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=yang-katanya-cemara-27">
+                                <img src="uploads/products/novel10.jpg" class="card-img-top" alt="Yang Katanya Cemara">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=yang-katanya-cemara-27" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Yang Katanya Cemara                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="27">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=yang-katanya-cemara-27" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="27">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=rindu-yang-tak-pernah-sirna-28">
+                                <img src="uploads/products/novel11.jpg" class="card-img-top" alt="Rindu Yang tak Pernah sirna">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=rindu-yang-tak-pernah-sirna-28" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Rindu Yang tak Pernah sirna                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="28">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=rindu-yang-tak-pernah-sirna-28" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="28">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=laskar-jingga-29">
+                                <img src="uploads/products/novel12.jpg" class="card-img-top" alt="Laskar &amp; jingga">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=laskar-jingga-29" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Laskar &amp; jingga                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="29">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=laskar-jingga-29" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="29">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=dilan-1990-30">
+                                <img src="uploads/products/novel13.jpg" class="card-img-top" alt="Dilan 1990">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=dilan-1990-30" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Dilan 1990                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="30">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=dilan-1990-30" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="30">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=ilmu-pengetahuan-alam-31">
+                                <img src="uploads/products/novel14.jpg" class="card-img-top" alt="Ilmu Pengetahuan Alam">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=ilmu-pengetahuan-alam-31" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Ilmu Pengetahuan Alam                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="31">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=ilmu-pengetahuan-alam-31" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="31">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=samuel-32">
+                                <img src="uploads/products/novel15.jpg" class="card-img-top" alt="Samuel">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=samuel-32" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Samuel                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="32">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=samuel-32" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="32">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=maaf-aku-terlahir-kebumi-33">
+                                <img src="uploads/products/novel16.jpg" class="card-img-top" alt="Maaf Aku Terlahir Kebumi">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=maaf-aku-terlahir-kebumi-33" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Maaf Aku Terlahir Kebumi                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="33">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=maaf-aku-terlahir-kebumi-33" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="33">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=kita-cuman-kawan-kan-34">
+                                <img src="uploads/products/novel17.jpg" class="card-img-top" alt="Kita Cuman Kawan Kan">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=kita-cuman-kawan-kan-34" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Kita Cuman Kawan Kan                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="34">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=kita-cuman-kawan-kan-34" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="34">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=aku-takut-jujur-kalau-aku-lelah-35">
+                                <img src="uploads/products/novel18.jpg" class="card-img-top" alt="Aku Takut Jujur Kalau Aku Lelah">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Novel • -</div>
+                                <a href="produk.html?p=aku-takut-jujur-kalau-aku-lelah-35" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Aku Takut Jujur Kalau Aku Lelah                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="35">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=aku-takut-jujur-kalau-aku-lelah-35" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="35">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=master-disaster-36">
+                                <img src="uploads/products/komik1.jpg" class="card-img-top" alt="Master Disaster">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=master-disaster-36" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Master Disaster                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="36">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=master-disaster-36" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="36">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=meja-k-pop-kakak-37">
+                                <img src="uploads/products/komik2.jpg" class="card-img-top" alt="Meja K-pop Kakak">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=meja-k-pop-kakak-37" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Meja K-pop Kakak                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="37">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=meja-k-pop-kakak-37" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="37">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=jilbab-kesayangan-38">
+                                <img src="uploads/products/komik3.jpg" class="card-img-top" alt="Jilbab Kesayangan">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=jilbab-kesayangan-38" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Jilbab Kesayangan                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="38">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=jilbab-kesayangan-38" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="38">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=gamis-untuk-mama-39">
+                                <img src="uploads/products/komik4.jpg" class="card-img-top" alt="Gamis Untuk Mama">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=gamis-untuk-mama-39" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Gamis Untuk Mama                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="39">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=gamis-untuk-mama-39" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="39">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=angkot-tua-40">
+                                <img src="uploads/products/komik5.jpg" class="card-img-top" alt="Angkot Tua">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=angkot-tua-40" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Angkot Tua                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="40">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=angkot-tua-40" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="40">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=adikku-bestieku-41">
+                                <img src="uploads/products/komik6.jpg" class="card-img-top" alt="Adikku Bestieku">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=adikku-bestieku-41" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Adikku Bestieku                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="41">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=adikku-bestieku-41" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="41">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=jalan-angker-42">
+                                <img src="uploads/products/komik7.jpg" class="card-img-top" alt="Jalan Angker">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=jalan-angker-42" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Jalan Angker                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="42">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=jalan-angker-42" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="42">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=tantangan-mama-43">
+                                <img src="uploads/products/komik8.jpg" class="card-img-top" alt="Tantangan Mama">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=tantangan-mama-43" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Tantangan Mama                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="43">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=tantangan-mama-43" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="43">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=satu-hari-tanpa-bunda-44">
+                                <img src="uploads/products/komik9.jpg" class="card-img-top" alt="Satu Hari Tanpa Bunda">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=satu-hari-tanpa-bunda-44" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Satu Hari Tanpa Bunda                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="44">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=satu-hari-tanpa-bunda-44" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="44">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=virtual-youtuber-45">
+                                <img src="uploads/products/komik10.jpg" class="card-img-top" alt="Virtual Youtuber">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=virtual-youtuber-45" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Virtual Youtuber                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="45">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=virtual-youtuber-45" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="45">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=seru-aku-tahu-ini-itu-46">
+                                <img src="uploads/products/komik11.jpg" class="card-img-top" alt="Seru Aku tahu Ini itu">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=seru-aku-tahu-ini-itu-46" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Seru Aku tahu Ini itu                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="46">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=seru-aku-tahu-ini-itu-46" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="46">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=seharian-bareng-bestie-47">
+                                <img src="uploads/products/komik12.jpg" class="card-img-top" alt="Seharian Bareng Bestie">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=seharian-bareng-bestie-47" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Seharian Bareng Bestie                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="47">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=seharian-bareng-bestie-47" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="47">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=misteri-ketukan-pintu-48">
+                                <img src="uploads/products/komik13.jpg" class="card-img-top" alt="Misteri Ketukan Pintu">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=misteri-ketukan-pintu-48" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Misteri Ketukan Pintu                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="48">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=misteri-ketukan-pintu-48" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="48">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=belajar-sabar-49">
+                                <img src="uploads/products/komik14.jpg" class="card-img-top" alt="Belajar Sabar">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=belajar-sabar-49" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Belajar Sabar                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="49">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=belajar-sabar-49" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="49">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=pindah-kejepang-50">
+                                <img src="uploads/products/komik15.jpg" class="card-img-top" alt="Pindah Kejepang">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=pindah-kejepang-50" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Pindah Kejepang                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 60.000</div>
+                                        <div class="fw-bold text-danger">Rp 5.500</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="50">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=pindah-kejepang-50" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="50">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=lawak-budak-sekolah-51">
+                                <img src="uploads/products/komik16.jpg" class="card-img-top" alt="Lawak Budak Sekolah">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Komik • -</div>
+                                <a href="produk.html?p=lawak-budak-sekolah-51" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Lawak Budak Sekolah                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 30.000</div>
+                                        <div class="fw-bold text-danger">Rp 20.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="51">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=lawak-budak-sekolah-51" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="51">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=pinikio-52">
+                                <img src="uploads/products/dongeng1.jpg" class="card-img-top" alt="Pinikio">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=pinikio-52" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Pinikio                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 90.000</div>
+                                        <div class="fw-bold text-danger">Rp 83.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="52">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=pinikio-52" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="52">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=legenda-nusantara-53">
+                                <img src="uploads/products/dongeng2.jpg" class="card-img-top" alt="Legenda Nusantara">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=legenda-nusantara-53" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Legenda Nusantara                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="53">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=legenda-nusantara-53" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="53">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=asal-mula-54">
+                                <img src="uploads/products/dongeng3.jpg" class="card-img-top" alt="Asal Mula">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=asal-mula-54" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Asal Mula                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="54">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=asal-mula-54" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="54">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=cerita-5-menit-55">
+                                <img src="uploads/products/dongeng4.jpg" class="card-img-top" alt="Cerita 5 Menit">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=cerita-5-menit-55" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Cerita 5 Menit                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 40.000</div>
+                                        <div class="fw-bold text-danger">Rp 35.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="55">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=cerita-5-menit-55" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="55">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=dongeng-pembangun-karakter-56">
+                                <img src="uploads/products/dongeng5.jpg" class="card-img-top" alt="Dongeng Pembangun Karakter">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=dongeng-pembangun-karakter-56" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Dongeng Pembangun Karakter                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 40.000</div>
+                                        <div class="fw-bold text-danger">Rp 35.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="56">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=dongeng-pembangun-karakter-56" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="56">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=kunang-kunang-57">
+                                <img src="uploads/products/dongeng6.jpg" class="card-img-top" alt="Kunang-Kunang">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=kunang-kunang-57" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Kunang-Kunang                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 50.000</div>
+                                        <div class="fw-bold text-danger">Rp 43.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="57">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=kunang-kunang-57" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="57">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=kancil-dan-telapak-harimau-58">
+                                <img src="uploads/products/dongeng7.jpg" class="card-img-top" alt="Kancil dan Telapak Harimau">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=kancil-dan-telapak-harimau-58" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Kancil dan Telapak Harimau                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 70.000</div>
+                                        <div class="fw-bold text-danger">Rp 65.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="58">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=kancil-dan-telapak-harimau-58" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="58">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=kancil-kena-batunya-59">
+                                <img src="uploads/products/dongeng8.jpg" class="card-img-top" alt="Kancil Kena Batunya">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=kancil-kena-batunya-59" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Kancil Kena Batunya                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 880.000</div>
+                                        <div class="fw-bold text-danger">Rp 55.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="59">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=kancil-kena-batunya-59" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="59">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=anak-ayam-suka-berbagi-60">
+                                <img src="uploads/products/dongeng9.jpg" class="card-img-top" alt="Anak Ayam Suka Berbagi">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=anak-ayam-suka-berbagi-60" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Anak Ayam Suka Berbagi                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 100.000</div>
+                                        <div class="fw-bold text-danger">Rp 75.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="60">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=anak-ayam-suka-berbagi-60" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="60">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=dongeng-putri-salju-61">
+                                <img src="uploads/products/dongeng10.jpg" class="card-img-top" alt="Dongeng Putri Salju">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=dongeng-putri-salju-61" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Dongeng Putri Salju                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 30.000</div>
+                                        <div class="fw-bold text-danger">Rp 25.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="61">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=dongeng-putri-salju-61" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="61">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=dongeng-hansel-dan-gretel-62">
+                                <img src="uploads/products/dongeng11.jpg" class="card-img-top" alt="Dongeng hansel dan gretel">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=dongeng-hansel-dan-gretel-62" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Dongeng hansel dan gretel                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 80.000</div>
+                                        <div class="fw-bold text-danger">Rp 35.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="62">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=dongeng-hansel-dan-gretel-62" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="62">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=legengda-nusantara-2-63">
+                                <img src="uploads/products/dongeng12.jpg" class="card-img-top" alt="Legengda Nusantara 2">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=legengda-nusantara-2-63" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Legengda Nusantara 2                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 55.000</div>
+                                        <div class="fw-bold text-danger">Rp 45.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="63">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=legengda-nusantara-2-63" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="63">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=dongeng-sebelum-tidur-64">
+                                <img src="uploads/products/dongeng13.jpg" class="card-img-top" alt="Dongeng sebelum tidur">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=dongeng-sebelum-tidur-64" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Dongeng sebelum tidur                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 30.000</div>
+                                        <div class="fw-bold text-danger">Rp 20.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="64">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=dongeng-sebelum-tidur-64" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="64">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="produk.html?p=aladin-dan-lampu-ajaib-65">
+                                <img src="uploads/products/dongeng14.jpg" class="card-img-top" alt="Aladin dan Lampu Ajaib">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Dongeng • -</div>
+                                <a href="produk.html?p=aladin-dan-lampu-ajaib-65" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Aladin dan Lampu Ajaib                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 90.000</div>
+                                        <div class="fw-bold text-danger">Rp 50.000</div>
+                                                                    </div>
+<div class="book-card-actions">
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="65">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm book-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="produk.html?p=aladin-dan-lampu-ajaib-65" class="btn btn-sm book-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="book-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="65">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm book-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                            </div>
+
+            <!-- Pagination -->
+                        </div>
+</div>    </div>
+</main>
+
+<footer class="bg-dark text-light py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <div>
+            <strong>Bookverse</strong> &copy; 2026. Toko Buku Online untuk Teman Membacamu.
+        </div>
+        <div class="small text-secondary">
+            <a href="katalog.html" class="text-secondary text-decoration-none me-3">Katalog</a>
+            <a href="kontak.html" class="text-secondary text-decoration-none">Hubungi Kami</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Assistant Bookverse -->
+<button id="bookAssistantToggle" class="book-fab" type="button" aria-expanded="false" aria-controls="bookAssistant">
+    <span class="book-fab-icon" aria-hidden="true">💬</span>
+    <span>Assistant Bookverse</span>
+</button>
+<section id="bookAssistant" class="book-panel" hidden aria-label="Assistant Bookverse">
+    <header class="book-head">
+        <div>
+            <strong>Assistant Bookverse</strong>
+            <small>Tanya seputar belanja di sini</small>
+        </div>
+        <button type="button" class="book-close" aria-label="Tutup">&times;</button>
+    </header>
+    <div class="book-body" id="bookMessages" aria-live="polite"></div>
+    <div class="book-chips" id="bookChips"></div>
+    <form class="book-form" id="bookForm" autocomplete="off">
+        <input id="bookInput" type="text" placeholder="Ketik pertanyaanmu..." aria-label="Tulis pertanyaan">
+        <button type="submit">Kirim</button>
+    </form>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/assistant.js"></script>
+<script src="data.js"></script><script src="demo.js"></script></body>
+</html>
